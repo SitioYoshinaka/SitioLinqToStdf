@@ -2,6 +2,9 @@
 // This source is subject to the Microsoft Public License.
 // See http://www.microsoft.com/resources/sharedsource/licensingbasics/sharedsourcelicenses.mspx.
 // All other rights reserved.
+//
+// Modifications and additions:
+// Copyright (c) 2026 SHORIKEISOUKEN Co.,Ltd. All rights reserved.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -184,30 +187,29 @@ namespace LinqToStdf {
             return GetUnconverter(record.GetType())(record, endian);
         }
 
-#if !SILVERLIGHT
         AssemblyBuilder _DynamicAssembly;
         ModuleBuilder _DynamicModule;
 
         void InitializeDynamicAssembly() {
-            _DynamicAssembly = AppDomain.CurrentDomain.DefineDynamicAssembly(
+            _DynamicAssembly = AssemblyBuilder.DefineDynamicAssembly(
                 new AssemblyName("DynamicConverters"),
-                AssemblyBuilderAccess.RunAndSave);
-            _DynamicModule = _DynamicAssembly.DefineDynamicModule(
-                "DynamicConverters",
-                "DynamicConverters.dll",
-                true);
+                AssemblyBuilderAccess.Run);
+            _DynamicModule = _DynamicAssembly.DefineDynamicModule("DynamicConverters");
         }
 
         /// <summary>
         /// If <see cref="Debug"/> is set, saves a dynamic assembly
         /// with all the converters and unconverters created so far.
         /// </summary>
+        /// <remarks>
+        /// Persisting a dynamically generated assembly to disk is not supported by
+        /// the modern .NET runtime (only <see cref="AssemblyBuilderAccess.Run"/> is
+        /// available), so this always throws. It's kept for source/binary compatibility.
+        /// </remarks>
         public void SaveDynamicAssembly()
         {
-            if (!Debug || _DynamicAssembly == null) throw new InvalidOperationException(Resources.InvalidSaveAssembly);
-            _DynamicAssembly.Save("DynamicConverters.dll");
+            throw new NotSupportedException(Resources.InvalidSaveAssembly);
         }
-#endif
 
         #region CreateConverterForType
 
@@ -248,11 +250,7 @@ namespace LinqToStdf {
             Func<Converter<UnknownRecord, StdfRecord>> finalizeConverter = null;
             if (Debug)
             {
-#if SILVERLIGHT
-                throw new NotSupportedException(Resources.NoDebugInSilverlight);
-#else
                 ilGenerator = CreateNewRefEmitMethod<Converter<UnknownRecord, StdfRecord>>(string.Format("{0}Converter", type.Name), string.Format("ConvertTo{0}", type.Name), ref finalizeConverter);
-#endif
             }
             else
             {
@@ -294,11 +292,7 @@ namespace LinqToStdf {
             Func<Func<StdfRecord, Endian, UnknownRecord>> finalizeUnconverter = null;
             if (Debug)
             {
-#if SILVERLIGHT
-                throw new NotSupportedException(Resources.NoDebugInSilverlight);
-#else
                 ilGenerator = CreateNewRefEmitMethod<Func<StdfRecord, Endian, UnknownRecord>>(string.Format("{0}Unconverter", type.Name), string.Format("UnconvertFrom{0}", type.Name), ref finalizeUnconverter);
-#endif
             }
             else
             {

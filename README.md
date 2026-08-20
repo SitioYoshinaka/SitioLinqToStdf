@@ -1,33 +1,25 @@
-# Good News
-Good news, everyone!  LinqToStdf is now using Git, and we'll happily take pull requests that line up with the principles of the project.  We owe you guys a list of those things, but we'll happily take a look at requests and let you know until we have them documented. ;)
-# Project Description
-A library for parsing/processing Standard Test Datalog Format (STDF) files, typically used in semiconductor testing.
-# Features
-* Parsing of the general STDF file structure
-* Support for Linq style queries over STDF files
-* Specific support for the STDF V4 spec, including "structured" extensions.  For example, get all the Parametric Test Records for a given Part (from PIR or PRR).
-* Pluggable record registration.  Plug in parsers for your custom records, or describe them 
-* Parsing of the general STDF file structure
-* Support for Linq style queries over STDF files
-* Specific support for the STDF V4 spec, including "structured" extensions.  For example, get all the Parametric Test Records for a given Part (from PIR or PRR).
-* Pluggable record registration.  Plug in parsers for your custom records, or describe them via attributes and let the library create the parsers for you on the fly.
-* Tolerance for corrupt/malformed files
-  * Pluggable policy for errors.  For example, you can throw on any errors, or take other actions appropriate for your scenario like repair.
-  * Pluggable corruption detection and recovery
-* Generation of "missing" data (such as part/bin/test summaries)
-* High performance, tunable for a broad range of scenarios
-* STDF file generation, especially as a result of processing existing files.
-* Pluggable filters, allowing a wide range of behavior such as data transform
-  * Built-in filters for things like synthesizing summary records and enforcing STDF V4 record ordering.
-* "Pre-compiled" queries, allowing you to leverage the richness of the API and the performance of a single-use parser.
+# LinqToStdf
+このリポジトリは [marklio/LinqToStdf](https://github.com/marklio/LinqToStdf) をフォークし、**.NET 10** でビルド・実行できるように更新したものです。
 
-## [We need corrupt STDFs]!
+本リポジトリは株式会社 処理系総研が管理しています。
 
-# General Overview
-For a general overview, go see the [Basic Idea]
+# プロジェクトの概要
+半導体テストで一般的に使用される、Standard Test Datalog Format (STDF) ファイルを解析・処理するためのライブラリです。
 
-# Motivation
-Discover the [Motivation] behind the library.
+# 特徴
+* STDFファイルの一般的な構造の解析
+* STDFファイルに対するLinqスタイルのクエリのサポート
+* STDF V4仕様への専用サポート（「構造化」拡張を含む）。例えば、あるPart（PIRまたはPRR）に対するすべてのParametric Test Recordを取得できます。
+* プラガブルなレコード登録。カスタムレコード用のパーサーを組み込むことも、属性でレコードを記述してライブラリにパーサーをその場で生成させることもできます。
+* 破損・不正な形式のファイルへの耐性
+  * エラーに対するプラガブルなポリシー。例えば、エラー発生時に例外をスローすることも、修復など状況に応じた別の対応を取ることもできます。
+  * プラガブルな破損検出とリカバリー
+* 「欠落」データ（パート/ビン/テストのサマリーなど）の生成
+* 高パフォーマンスで、幅広いシナリオに合わせてチューニング可能
+* STDFファイルの生成（特に既存ファイルの処理結果として）
+* データ変換など幅広い挙動を可能にするプラガブルなフィルター
+  * サマリーレコードの合成やSTDF V4のレコード順序の強制など、組み込みのフィルターを用意
+* 「事前コンパイル済み」クエリ。APIの豊富さと、使い捨てパーサーのパフォーマンスを両立できます。
 
-# Example Usage
-See [Example Usage]
+# ライセンス
+このプロジェクトは [Microsoft Public License (MS-PL)](LICENSE) の下でライセンスされています。

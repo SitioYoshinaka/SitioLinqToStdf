@@ -192,9 +192,6 @@
   <data name="NoBitArrayArrays" xml:space="preserve">
     <value>BitArray fields do not support array layout attributes.</value>
   </data>
-  <data name="NoDebugInSilverlight" xml:space="preserve">
-    <value>Silverlight doesn't support debug mode.</value>
-  </data>
   <data name="NonConsecutiveFieldIndexDefault" xml:space="preserve">
     <value>The stdf field indexes for type {0} are not consecutive and/or unique.</value>
   </data>

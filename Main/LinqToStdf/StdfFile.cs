@@ -2,6 +2,9 @@
 // This source is subject to the Microsoft Public License.
 // See http://www.microsoft.com/resources/sharedsource/licensingbasics/sharedsourcelicenses.mspx.
 // All other rights reserved.
+//
+// Modifications and additions:
+// Copyright (c) 2026 SHORIKEISOUKEN Co.,Ltd. All rights reserved.
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -14,10 +17,6 @@ using LinqToStdf.Indexing;
 using System.Collections;
 using System.Linq.Expressions;
 using System.Reflection;
-
-#if SILVERLIGHT
-using System.Windows.Controls;
-#endif
 
 namespace LinqToStdf {
 
