@@ -2,6 +2,9 @@
 // This source is subject to the Microsoft Public License.
 // See http://www.microsoft.com/resources/sharedsource/licensingbasics/sharedsourcelicenses.mspx.
 // All other rights reserved.
+//
+// Modifications and additions:
+// Copyright (c) 2026 SHORIKEISOUKEN Co.,Ltd. All rights reserved.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -436,11 +439,11 @@ namespace LinqToStdf {
                 var tempBuffer = new byte[512];
                 var fullTimes = bytes / tempBuffer.Length;
                 for (int i = 0; i < fullTimes; i++) {
-                    _Stream.Read(tempBuffer, 0, tempBuffer.Length);
+                    _Stream.ReadExactly(tempBuffer, 0, tempBuffer.Length);
                 }
                 var finalLength = bytes % tempBuffer.Length;
                 if (finalLength != 0) {
-                    _Stream.Read(tempBuffer, 0, (int)finalLength);
+                    _Stream.ReadExactly(tempBuffer, 0, (int)finalLength);
                 }
             }
         }

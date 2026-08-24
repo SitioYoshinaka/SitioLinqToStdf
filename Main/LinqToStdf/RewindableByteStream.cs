@@ -99,7 +99,7 @@ namespace LinqToStdf {
             }
 
             /// <summary>
-            /// Abstraction of <see cref="Stream.Read"/>.  Reads <paramref name="count"/>
+            /// Abstraction of <see cref="Stream.Read(byte[], int, int)"/>.  Reads <paramref name="count"/>
             /// bytes into <paramref name="buffer"/>.
             /// </summary>
             /// <param name="buffer">the buffer to read into</param>

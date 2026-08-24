@@ -80,7 +80,7 @@ namespace StdfFileTests
         {
             var records = LoadRecords(relativePath);
 
-            Assert.IsTrue(records.Count > 2, "レコードが十分に読み込まれていません");
+            Assert.IsGreaterThan(2, records.Count, "レコードが十分に読み込まれていません");
             Assert.IsInstanceOfType(records[0], typeof(StartOfStreamRecord), "先頭はStartOfStreamRecordであるべき");
             Assert.IsInstanceOfType(records[records.Count - 1], typeof(EndOfStreamRecord), "末尾はEndOfStreamRecordであるべき");
         }
