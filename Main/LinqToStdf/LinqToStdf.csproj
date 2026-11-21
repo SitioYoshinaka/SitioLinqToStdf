@@ -11,6 +11,10 @@
     <Product>LinqToStdf</Product>
     <Copyright>Copyright © Mark Miller</Copyright>
     <NeutralLanguage>en</NeutralLanguage>
+    <!-- Why: Loam DesktopのMSIX(BigDataリポジトリのapps/Loam/Loam.Desktop.Package)は、参照先のこのプロジェクトもRID(win-x64)付きで
+         評価するため、win-x64向けの資産(project.assets.json)が必要(無いとNETSDK1047で失敗する)。復元の対象を足すだけで、
+         通常のビルドの出力は変わらない。Windowsのときだけにする。 -->
+    <RuntimeIdentifiers Condition="'$(OS)' == 'Windows_NT'">win-x64</RuntimeIdentifiers>
   </PropertyGroup>
 
   <ItemGroup>
