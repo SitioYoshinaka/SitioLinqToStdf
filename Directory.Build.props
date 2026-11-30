@@ -1,0 +1,5 @@
+<Project>
+  <!-- Why: このリポジトリは他のリポジトリ(BigData等)の中にgit submoduleとして置かれることがある。MSBuildは上のフォルダへ
+       さかのぼってDirectory.Build.propsを探すため、このファイルが無いと親リポジトリの設定(StyleCop等)が効いてしまう。
+       ここでさかのぼりを止める(中身は空のままでよい)。 -->
+</Project>

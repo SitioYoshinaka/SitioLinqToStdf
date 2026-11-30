@@ -1,0 +1,2 @@
+# Why: 他のリポジトリの中にgit submoduleとして置かれても、親リポジトリの.editorconfigを引き継がないようにする。
+root = true
